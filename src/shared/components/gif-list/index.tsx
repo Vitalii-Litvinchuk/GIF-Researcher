@@ -1,5 +1,5 @@
 import React from 'react';
-import type { IGif } from '../../types/giphy.types';
+import type { IGif } from '../../../types/giphy.types';
 
 const cardStyle: React.CSSProperties = {
     width: '100%',

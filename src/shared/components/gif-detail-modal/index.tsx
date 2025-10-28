@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import type { IGif } from '../../types/giphy.types';
+import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
+import type { IGif } from '../../../types/giphy.types';
 
 interface GifDetailModalProps {
     gif: IGif;
@@ -11,6 +12,16 @@ export const GifDetailModal: React.FC<GifDetailModalProps> = ({ gif, onClose }) 
 
     const [isCopied, setIsCopied] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
+
+    useEffect(() => {
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose();
+            }
+        };
+        document.addEventListener('keydown', handleEscape);
+        return () => document.removeEventListener('keydown', handleEscape);
+    }, [onClose]);
 
     const handleCopyLink = () => {
         navigator.clipboard.writeText(gif.images.original.url).then(() => {
@@ -49,8 +60,8 @@ export const GifDetailModal: React.FC<GifDetailModalProps> = ({ gif, onClose }) 
         }
     };
 
-    return (
-        <div className="modal" style={{ display: 'block', backgroundColor: 'rgba(0,0,0,0.7)' }} onClick={onClose}>
+    const modalContent = (
+        <div className="modal show" style={{ display: 'block', backgroundColor: 'rgba(0,0,0,0.7)' }} onClick={onClose}>
             <div className="modal-dialog modal-lg modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-content">
                     <div className="modal-header">
@@ -95,4 +106,6 @@ export const GifDetailModal: React.FC<GifDetailModalProps> = ({ gif, onClose }) 
             </div>
         </div>
     );
+
+    return ReactDOM.createPortal(modalContent, document.body);
 };

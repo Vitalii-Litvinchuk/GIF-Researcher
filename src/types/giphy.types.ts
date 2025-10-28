@@ -1,3 +1,7 @@
+export const GifsActionsTypes = {
+    ADD_GIFS: 'ADD_GIFS',
+} as const;
+
 export interface IGifUser {
     username: string;
     display_name: string;
@@ -36,3 +40,14 @@ export interface IGiphySearchResponse {
         offset: number;
     };
 }
+
+export interface IGifState {
+    gifs: IGif[];
+}
+
+export interface IGifLoadAction {
+    type: string;
+    payload: IGif[];
+}
+
+export type GifsActions = IGifLoadAction;
